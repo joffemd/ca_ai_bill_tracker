@@ -1,0 +1,739 @@
+{
+  "session": "2027-2028",
+  "updated": "2026-12-16",
+  "keyword": "artificial intelligence",
+  "bills": [
+    {
+      "id": "AB-1",
+      "leg_id": "202720280AB1",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 1,
+      "house": "Assembly",
+      "authors": [
+        "Bauer-Kahan (A)"
+      ],
+      "principal_coauthors": [
+        "Padilla (S)"
+      ],
+      "coauthors": [
+        "Rivas (A)"
+      ],
+      "topic": "AI Safety Standards, Uniform Review, and Enforcement (ASSURE) Act.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": true,
+      "vote_required": "2/3",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be heard in committee January 7.",
+      "digest": "This bill would make various revisions and additions to the TFAIA and would recast the TFAIA as the AI Safety Standards, Uniform Review, and Enforcement (ASSURE) Act. In this regard, the bill would, among other revisions, alter the required elements of the transparency report and frontier AI framework. The bill would limit the frontier developers required to publish a transparency report to a large frontier developer. The bill would require a large frontier developer, on or before February 1, 2028, and annually thereafter, to publish on its internet website its “safety investment ratio,” defined as the percentage of its total expenditures on artificial intelligence research and development that is dedicated to evaluating or mitigating catastrophic risks.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB1",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB1",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB1",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB1"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-13",
+      "leg_id": "202720280AB13",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 13,
+      "house": "Assembly",
+      "authors": [
+        "Ransom (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Pupil instruction: artificial intelligence.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be heard in committee January 7.",
+      "digest": "Existing law requires the convening of a working group, of which at least one-half are required to be current, credentialed public school teachers with knowledge of the use of artificial intelligence in education, for purposes related to assessing and detailing the use of artificial intelligence in public schools. This bill would make nonsubstantive changes to those provisions.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB13",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB13",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB13",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB13",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB13"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-21",
+      "leg_id": "202720280AB21",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 21,
+      "house": "Assembly",
+      "authors": [
+        "Papan (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Artificial intelligence: audits: assessments.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be heard in committee January 7.",
+      "digest": "This bill would state the intent of the Legislature to enact legislation that would require the entities subject to an audit conducted by an IVO or AI auditor to pay a uniform statutory assessment to a dedicated fund that supports the accreditation, responsibilities, duties, and functions of qualified IVOs and AI auditors.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB21",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB21",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB21",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB21",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB21"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-24",
+      "leg_id": "202720280AB24",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 24,
+      "house": "Assembly",
+      "authors": [
+        "Krell (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Attorney General civil actions: developer liability.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be heard in committee January 7.",
+      "digest": "This bill would, in any civil action brought by the Attorney General in the name of the people, require that any action taken by an artificial intelligence model or agent be deemed to be the intentional act of the developer or developers of that model or agent, except as specified. The bill would specify that these provisions do not create a defense for any other defendant involved in the use or modification of the model or agent.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB24",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB24",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB24",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB24",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB24"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-25",
+      "leg_id": "202720280AB25",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 25,
+      "house": "Assembly",
+      "authors": [
+        "Ward (A)",
+        "Lowenthal (A)"
+      ],
+      "principal_coauthors": [
+        "Elhawary (A)"
+      ],
+      "coauthors": [
+        "Haney (A)",
+        "Lee (A)",
+        "Ortega (A)"
+      ],
+      "topic": "Worker data: prohibitions: artificial intelligence.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be heard in committee January 7.",
+      "digest": "The bill would state the intent of the Legislature to enact legislation that would prohibit employers from selling workers’ data for profit or using workers’ personal information or data to train artificial intelligence systems in ways that eliminate their jobs or substantially change their pay.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB25",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB25",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB25",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB25",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB25"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-26",
+      "leg_id": "202720280AB26",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 26,
+      "house": "Assembly",
+      "authors": [
+        "Krell (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Crimes: parties to a crime.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be heard in committee January 7.",
+      "digest": "This bill would authorize the prosecution and punishment of a person who knowingly uses artificial intelligence, as defined, to engage in conduct that is a criminal offense and who acts with intent to promote or assist in the commission of that offense. By expanding who may be prosecuted and punished for a criminal offense, this bill would impose a state-mandated local program.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB26",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB26",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB26",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB26",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB26"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-30",
+      "leg_id": "202720280AB30",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 30,
+      "house": "Assembly",
+      "authors": [
+        "Bauer-Kahan (A)"
+      ],
+      "principal_coauthors": [
+        "Wicks (A)"
+      ],
+      "coauthors": [],
+      "topic": "CalCompute: University of California.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": true,
+      "vote_required": "2/3",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be heard in committee January 7.",
+      "digest": "This bill would authorize the University of California (UC) to establish a public cloud computing cluster known as CalCompute and, if the UC opts to do so, would prescribe the conditions for that establishment. The bill would require the Government Operations Agency to, no later than 6 months after the effective date of the bill, impose an annual charge on a large frontier developer to fund the creation and operation of CalCompute that is proportional to the large frontier developer’s global annual revenue or global annual expenditures on artificial intelligence.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB30",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB30",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB30",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB30",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB30"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-44",
+      "leg_id": "202720280AB44",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 44,
+      "house": "Assembly",
+      "authors": [
+        "Schultz (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Workplace artificial intelligence tools.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be heard in committee January 7.",
+      "digest": "This bill would state the intent of the Legislature to enact legislation to protect and empower workers regarding the use of artificial intelligence in the workplace by ensuring all workers across all industries are given advance notice of the various types of artificial intelligence-powered tools deployed by their employers.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB44",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB44",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB44",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB44",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB44"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-78",
+      "leg_id": "202720280AB78",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 78,
+      "house": "Assembly",
+      "authors": [
+        "Ward (A)",
+        "Lowenthal (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [
+        "McNerney (S)",
+        "Ortega (A)"
+      ],
+      "topic": "Surveillance pricing.",
+      "introduced": "2026-12-11",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-12",
+      "last_action": "From printer. May be heard in committee January 11.",
+      "digest": "This bill would state the intent of the Legislature to pass legislation to prohibit surveillance pricing and would make related findings and declarations.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB78",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB78",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB78",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB78",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB78"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-79",
+      "leg_id": "202720280AB79",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 79,
+      "house": "Assembly",
+      "authors": [
+        "Ward (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Department of Technology: high-risk automated decision systems: inventory.",
+      "introduced": "2026-12-11",
+      "fiscal_committee": true,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-12",
+      "last_action": "From printer. May be heard in committee January 11.",
+      "digest": "Existing law requires the Department of Technology, in coordination with other interagency bodies, to conduct a comprehensive inventory of all high-risk automated decision systems that have been proposed for use, development, or procurement by, or are being used, developed, or procured by, state agencies. This bill would, instead, require the department to submit the inventory report annually until January 1, 2034, as provided.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB79",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB79",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB79",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB79",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB79"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "AB-91",
+      "leg_id": "202720280AB91",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 91,
+      "house": "Assembly",
+      "authors": [
+        "Bonta (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Health care coverage: utilization review.",
+      "introduced": "2026-12-15",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-15",
+      "last_action": "Introduced. To print.",
+      "digest": "This bill would make technical, nonsubstantive changes to existing provisions governing utilization review by health care service plans and health insurers.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB91",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB91",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB91",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB91",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB91"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "ACA-1",
+      "leg_id": "202720280ACA1",
+      "session": "2027-2028",
+      "measure_type": "ACA",
+      "number": 1,
+      "house": "Assembly",
+      "authors": [
+        "Krell (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "State government: legislation: artificial intelligence.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": false,
+      "urgency": true,
+      "vote_required": "2/3",
+      "stage": "Introduced",
+      "location": "Assembly",
+      "last_action_date": "2026-12-07",
+      "last_action": "Introduced. To print.",
+      "digest": "This measure would prohibit legislators and the Governor from ceding to Artificial Intelligence their constitutional responsibility to enact or adopt legislation.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280ACA1",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280ACA1",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280ACA1",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280ACA1",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280ACA1"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-6",
+      "leg_id": "202720280SB6",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 6,
+      "house": "Senate",
+      "authors": [
+        "Cabaldon (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Crime: artificial intelligence liability.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": true,
+      "vote_required": "2/3",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill would make it a felony to develop an artificial intelligence model or system that the person knows or reasonably should know is potentially able to be or is potentially able to become incapable of human control, as defined. By creating a new crime, this bill would impose a state-mandated local program. This bill would declare that it is to take effect immediately as an urgency statute.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB6",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB6",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB6",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB6",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB6"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-8",
+      "leg_id": "202720280SB8",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 8,
+      "house": "Senate",
+      "authors": [
+        "Cabaldon (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Agentic artificial intelligence.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": true,
+      "vote_required": "2/3",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill would require a developer of an agentic artificial intelligence to ensure that any agentic AI developed by the developer does certain things, including prohibiting the agentic AI from recording or transcribing conversations or video with a natural person without express prior consent. The bill would prohibit a state agency from procuring, deploying, or using an agentic AI that does not comply with these provisions. This bill would declare that it is to take effect immediately as an urgency statute.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB8",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB8",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB8",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB8",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB8"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-11",
+      "leg_id": "202720280SB11",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 11,
+      "house": "Senate",
+      "authors": [
+        "McNerney (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Transparency in Frontier Artificial Intelligence Act: frontier artificial intelligence developers: moratorium: research and development tax credits.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": true,
+      "vote_required": "2/3",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill would require a California-domiciled frontier developer, as defined, to immediately pause and refrain from specified activities utilizing an automated process by which a frontier model iteratively modifies its own source code, model weights, or architecture, or trains a successor frontier model, without documented human evaluation and explicit authorization before executing each subsequent training iteration, regardless of the geographic location of the computing infrastructure used to conduct those activities, except as specified for safety research or active federal defense and intelligence contracts.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB11",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB11",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB11",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB11",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB11"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-13",
+      "leg_id": "202720280SB13",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 13,
+      "house": "Senate",
+      "authors": [
+        "McNerney (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Independent verification organizations: AI safety standards.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill would require the Government Operations Agency to establish outcome standards, practice standards, and security standards for the development and deployment of frontier artificial intelligence models, as prescribed, and to establish certain contracting requirements for agreements between an IVO and a frontier developer.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB13",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB13",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB13",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB13",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB13"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-21",
+      "leg_id": "202720280SB21",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 21,
+      "house": "Senate",
+      "authors": [
+        "Sakakihara (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Artificial intelligence: commercial use: safety review.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": true,
+      "vote_required": "2/3",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill would prohibit a business with annual gross revenues in excess of $25,000,000, as specified, from using an AI model for commercial purposes unless the model has passed a qualifying safety review. The bill would define “qualifying safety review” as an assessment by an independent verification organization that evaluates an artificial intelligence model’s parameters. This bill would declare that it is to take effect immediately as an urgency statute.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB21",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB21",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB21",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB21",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB21"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-25",
+      "leg_id": "202720280SB25",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 25,
+      "house": "Senate",
+      "authors": [
+        "Cabaldon (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [
+        "Hurtado (S)"
+      ],
+      "topic": "Cybersecurity: critical infrastructure.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill would declare the intent of the Legislature to enact legislation that would require reasonable cybersecurity measures to be employed to protect connected critical infrastructure.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB25",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB25",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB25",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB25",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB25"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-27",
+      "leg_id": "202720280SB27",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 27,
+      "house": "Senate",
+      "authors": [
+        "Becker (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Very large frontier developers: research and development reports.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": true,
+      "vote_required": "2/3",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill, on or before May 5, 2027, would require a very large frontier developer, as defined, to publish monthly reports, as specified. The bill would also, beginning April 1, 2027, prohibit a very large frontier developer from using more than an unspecified percentage of the total computing power it uses for certain research and development activities, and would require the Office of Emergency Services to review that limit every 3 months beginning July 1, 2027. The bill would punish noncompliance with a civil penalty enforced by the Attorney General.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB27",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB27",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB27",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB27",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB27"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-28",
+      "leg_id": "202720280SB28",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 28,
+      "house": "Senate",
+      "authors": [
+        "Smallwood-Cuevas (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Artificial intelligence models: whistleblower protections.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill would expand the scope of the Transparency in Frontier Artificial Intelligence Act's employment protections for disclosures. The bill would expand the definition of covered employee to include an employee, contractor, subcontractor, and an independent evaluator of a frontier developer, expand the definition of “critical safety incident” to include loss of control of a foundation model, and expand the entities to whom a covered employee's disclosures are protected to include an independent verification organization, the Legislature, and the Office of Emergency Services.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB28",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB28",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB28",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB28",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB28"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-29",
+      "leg_id": "202720280SB29",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 29,
+      "house": "Senate",
+      "authors": [
+        "Padilla (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Personhood.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill would provide that an artificial intelligence is not a natural person or a legal person and would prohibit an artificial intelligence from being deemed for the purpose of any law to possess consciousness, self-awareness, or a similar trait of a living being.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB29",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB29",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB29",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB29",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB29"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SB-30",
+      "leg_id": "202720280SB30",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 30,
+      "house": "Senate",
+      "authors": [
+        "Padilla (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Consumer privacy: personal information: training artificial intelligence systems.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-08",
+      "last_action": "From printer. May be acted upon on or after January 7.",
+      "digest": "This bill would provide that a consumer has the right to not have their personal information used or transferred to train an artificial intelligence system, as defined. The bill would prohibit a business from using or transferring to a third party any personal information of a consumer to train an artificial intelligence system, unless the business obtains the consumer’s consent.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB30",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB30",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB30",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB30",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB30"
+      },
+      "source": "leginfo search, 2026-12-16"
+    },
+    {
+      "id": "SR-4",
+      "leg_id": "202720280SR4",
+      "session": "2027-2028",
+      "measure_type": "SR",
+      "number": 4,
+      "house": "Senate",
+      "authors": [
+        "Limón (S)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Standing Rules of the Senate, 2027–28 Regular Session.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Senate",
+      "last_action_date": "2026-12-07",
+      "last_action": "(Corrected December 9).",
+      "digest": "Resolves that the listed rules be adopted as the Standing Rules of the Senate for the 2027–28 Regular Session. The rules text mentions artificial intelligence.",
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SR4",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SR4",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SR4",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SR4",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SR4"
+      },
+      "source": "leginfo search, 2026-12-16"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>California AI Legislation Tracker, 2027–2028 Session</title>
+<meta name="description" content="Bills in the 2027–2028 California Legislature that address artificial intelligence, with status, analysis, and links to outside commentary.">
+<style>
+  #ai-tracker {
+    --ink: #1c2430; --muted: #5b6676; --line: #dfe3e8; --bg: #ffffff; --panel: #f6f7f9;
+    --accent: #1f4e79; --accent-soft: #e8eff6;
+    --support: #1d7a46; --oppose: #b3261e; --concerns: #a35c00; --watch: #49608a; --neutral: #6b7280;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.5; font-size: 16px;
+    max-width: 1100px; margin: 0 auto; padding: 24px 20px 48px;
+  }
+  #ai-tracker *, #ai-tracker *::before, #ai-tracker *::after { box-sizing: border-box; }
+  #ai-tracker a { color: var(--accent); }
+  #ai-tracker header h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  #ai-tracker header p { margin: 0; color: var(--muted); max-width: 70ch; }
+  #ai-tracker .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 16px; }
+  #ai-tracker .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-width: 120px; }
+  #ai-tracker .stat b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  #ai-tracker .stat span { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  #ai-tracker .filters { display: grid; grid-template-columns: 2fr repeat(5, 1fr); gap: 8px; align-items: end;
+    padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; position: sticky; top: 0; z-index: 2; }
+  #ai-tracker label { display: block; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  #ai-tracker input[type=search], #ai-tracker select { width: 100%; font: inherit; font-size: .9rem; padding: 7px 8px;
+    border: 1px solid #c5ccd5; border-radius: 6px; background: #fff; color: var(--ink); }
+  #ai-tracker .resultline { display: flex; justify-content: space-between; align-items: center; margin: 14px 2px 8px; color: var(--muted); font-size: .9rem; gap: 12px; flex-wrap: wrap; }
+  #ai-tracker .resultline button { font: inherit; font-size: .85rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; }
+  #ai-tracker .bill { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; background: #fff; }
+  #ai-tracker .bill > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid;
+    grid-template-columns: 84px 1fr auto; gap: 4px 16px; align-items: start; }
+  #ai-tracker .bill > summary::-webkit-details-marker { display: none; }
+  #ai-tracker .bill[open] > summary { border-bottom: 1px solid var(--line); background: #fbfcfd; border-radius: 8px 8px 0 0; }
+  #ai-tracker .bill > summary:hover .topic { text-decoration: underline; }
+  #ai-tracker .billno { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #ai-tracker .topic { font-weight: 600; }
+  #ai-tracker .meta { color: var(--muted); font-size: .88rem; grid-column: 2; }
+  #ai-tracker .chips { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  #ai-tracker .chip { font-size: .75rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 9px; }
+  #ai-tracker .chip.note { background: #f1f1f1; color: #444; }
+  #ai-tracker .right { grid-column: 3; grid-row: 1 / span 3; text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  #ai-tracker .pill { font-size: .75rem; font-weight: 600; border-radius: 4px; padding: 2px 8px; white-space: nowrap; border: 1px solid currentColor; }
+  #ai-tracker .stage { color: var(--ink); border-color: var(--line); background: var(--panel); font-weight: 500; }
+  #ai-tracker .pos-Support { color: var(--support); } #ai-tracker .pos-Oppose { color: var(--oppose); }
+  #ai-tracker .pos-Concerns { color: var(--concerns); } #ai-tracker .pos-Watch { color: var(--watch); }
+  #ai-tracker .pos-Neutral { color: var(--neutral); }
+  #ai-tracker .when { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+  #ai-tracker .detail { padding: 16px 16px 18px 116px; display: grid; gap: 18px; }
+  #ai-tracker .detail h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 6px; }
+  #ai-tracker .detail p { margin: 0 0 8px; }
+  #ai-tracker .commentary { border-left: 3px solid var(--accent); padding-left: 14px; }
+  #ai-tracker .commentary .byline { font-size: .82rem; color: var(--muted); }
+  #ai-tracker .empty { color: var(--muted); font-style: italic; }
+  #ai-tracker ul.links { margin: 0; padding: 0; list-style: none; }
+  #ai-tracker ul.links li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  #ai-tracker ul.links li:last-child { border-bottom: 0; }
+  #ai-tracker .src { color: var(--muted); font-size: .85rem; }
+  #ai-tracker .digest { font-size: .92rem; color: #333; }
+  #ai-tracker dl.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; margin: 0; font-size: .9rem; }
+  #ai-tracker dl.facts dt { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  #ai-tracker dl.facts dd { margin: 0; }
+  #ai-tracker .official a { margin-right: 14px; font-size: .9rem; white-space: nowrap; }
+  #ai-tracker footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  #ai-tracker .none { padding: 30px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; }
+  @media (max-width: 860px) {
+    #ai-tracker .filters { grid-template-columns: 1fr 1fr; position: static; }
+    #ai-tracker .filters .q { grid-column: 1 / -1; }
+    #ai-tracker .bill > summary { grid-template-columns: 1fr; }
+    #ai-tracker .meta, #ai-tracker .chips { grid-column: 1; }
+    #ai-tracker .right { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; }
+    #ai-tracker .detail { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body style="margin:0">
+<div id="ai-tracker">
+  <header>
+    <h1>California AI Legislation Tracker</h1>
+    <p>Bills in the 2027–2028 session of the California Legislature that mention artificial intelligence, with current status, analysis, and links to outside commentary. Analysis by Marc Joffe, Visiting Fellow, California Policy Center.</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="filters" role="search">
+    <div class="q"><label for="f-q">Search</label><input type="search" id="f-q" placeholder="Bill number, author, keyword…"></div>
+    <div><label for="f-house">House</label><select id="f-house"><option value="">All</option><option>Assembly</option><option>Senate</option></select></div>
+    <div><label for="f-cat">Category</label><select id="f-cat"><option value="">All</option></select></div>
+    <div><label for="f-pos">Position</label><select id="f-pos"><option value="">All</option></select></div>
+    <div><label for="f-stage">Stage</label><select id="f-stage"><option value="">All</option></select></div>
+    <div><label for="f-sort">Sort by</label><select id="f-sort">
+      <option value="num">Bill number</option>
+      <option value="action">Latest action</option>
+      <option value="intro">Newest introduced</option>
+      <option value="commentary">Has commentary</option>
+    </select></div>
+  </div>
+
+  <div class="resultline"><span id="count"></span><span><button id="expand">Expand all</button> · <button id="reset">Clear filters</button></span></div>
+  <div id="list" aria-live="polite"></div>
+
+  <footer>
+    <p>Bill data from the California Legislature (<a href="https://leginfo.legislature.ca.gov/" target="_blank" rel="noopener">leginfo.legislature.ca.gov</a>), checked nightly. Inclusion is based on the term "artificial intelligence" appearing in the bill. <span id="updated"></span></p>
+    <p><a href="tracker.csv">Download as CSV</a> · <a href="https://github.com/joffemd/ca_ai_bill_tracker" target="_blank" rel="noopener">Source and data on GitHub</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var DATA_URL = (window.AI_TRACKER_DATA_URL || "tracker.json");
+  var STAGES = ["Introduced", "In committee", "Passed house of origin", "In second house", "Passed Legislature", "Chaptered", "Vetoed", "Adopted", "Dead"];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var fmtDate = function (iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T12:00:00");
+    if (isNaN(d)) return esc(iso);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  };
+  var bills = [];
+
+  function people(list) { return (list || []).map(function (s) { return s.replace(/\s*\((A|S)\)$/, function (m, h) { return h === "A" ? " (Asm.)" : " (Sen.)"; }); }).join(", "); }
+
+  function card(b) {
+    var cats = (b.categories || []).map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("");
+    var notes = [];
+    if (b.third_party && b.third_party.length) notes.push('<span class="chip note">' + b.third_party.length + " outside link" + (b.third_party.length > 1 ? "s" : "") + "</span>");
+    if (b.urgency) notes.push('<span class="chip note">Urgency</span>');
+    var pos = b.position ? '<span class="pill pos-' + esc(b.position) + '">' + esc(b.position) + "</span>" : "";
+    var auth = people(b.authors);
+    if (b.principal_coauthors && b.principal_coauthors.length) auth += "; principal coauthor" + (b.principal_coauthors.length > 1 ? "s " : " ") + people(b.principal_coauthors);
+
+    var links = (b.third_party || []).map(function (t) {
+      var bits = [t.source, t.date ? fmtDate(t.date) : "", t.stance].filter(Boolean).map(esc).join(" · ");
+      return '<li><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.title) + "</a>" + (bits ? ' <span class="src">' + bits + "</span>" : "") + "</li>";
+    }).join("");
+
+    var by = [b.commentary_author, b.commentary_date ? fmtDate(b.commentary_date) : ""].filter(Boolean).map(esc).join(", ");
+    var co = b.coauthors && b.coauthors.length ? "<div><dt>Coauthors</dt><dd>" + esc(people(b.coauthors)) + "</dd></div>" : "";
+
+    return '<details class="bill" id="' + esc(b.id) + '">' +
+      "<summary>" +
+        '<span class="billno">' + esc(b.id.replace("-", " ")) + "</span>" +
+        '<span class="topic">' + esc(b.topic) + "</span>" +
+        '<span class="right"><span class="pill stage">' + esc(b.stage) + "</span>" + pos +
+          '<span class="when">' + fmtDate(b.last_action_date) + "</span></span>" +
+        '<span class="meta">' + esc(auth) + " · " + esc(b.last_action) + "</span>" +
+        '<span class="chips">' + cats + notes.join("") + "</span>" +
+      "</summary>" +
+      '<div class="detail">' +
+        (b.summary_html ? "<section><h3>Summary</h3>" + b.summary_html + "</section>" : "") +
+        '<section class="commentary"><h3>Analysis</h3>' +
+          (b.commentary_html ? b.commentary_html + (by ? '<div class="byline">' + by + "</div>" : "") : '<p class="empty">Analysis forthcoming.</p>') +
+        "</section>" +
+        "<section><h3>Outside commentary</h3>" + (links ? '<ul class="links">' + links + "</ul>" : '<p class="empty">None listed yet.</p>') + "</section>" +
+        '<section><h3>Legislative Counsel’s Digest</h3><p class="digest">' + esc(b.digest) + "</p></section>" +
+        (b.recent_history && b.recent_history.length ? '<section><h3>Recent actions</h3><ul class="links">' +
+          b.recent_history.map(function (h) { return '<li><span class="src">' + fmtDate(h.date) + "</span> " + esc(h.action) + "</li>"; }).join("") +
+          "</ul></section>" : "") +
+        '<section><h3>Bill facts</h3><dl class="facts">' +
+          "<div><dt>Introduced</dt><dd>" + fmtDate(b.introduced) + "</dd></div>" +
+          "<div><dt>Current location</dt><dd>" + esc(b.location) + "</dd></div>" +
+          "<div><dt>Vote required</dt><dd>" + esc(b.vote_required) + "</dd></div>" +
+          "<div><dt>Fiscal committee</dt><dd>" + (b.fiscal_committee ? "Yes" : "No") + "</dd></div>" +
+          "<div><dt>Urgency clause</dt><dd>" + (b.urgency ? "Yes" : "No") + "</dd></div>" + co +
+        "</dl></section>" +
+        '<section class="official"><h3>Official sources</h3>' +
+          '<a href="' + esc(b.links.text) + '" target="_blank" rel="noopener">Bill text</a>' +
+          '<a href="' + esc(b.links.status) + '" target="_blank" rel="noopener">Status</a>' +
+          '<a href="' + esc(b.links.history) + '" target="_blank" rel="noopener">History</a>' +
+          '<a href="' + esc(b.links.analysis) + '" target="_blank" rel="noopener">Committee analyses</a>' +
+          '<a href="#' + esc(b.id) + '">Link to this bill</a>' +
+        "</section>" +
+      "</div></details>";
+  }
+
+  function haystack(b) {
+    return [b.id, b.id.replace("-", ""), b.id.replace("-", " "), b.topic, b.digest, (b.authors || []).join(" "),
+      (b.principal_coauthors || []).join(" "), (b.coauthors || []).join(" "), (b.categories || []).join(" "),
+      b.commentary_html, b.summary_html, (b.third_party || []).map(function (t) { return t.title + " " + t.source; }).join(" ")]
+      .join(" ").toLowerCase();
+  }
+
+  function render() {
+    var q = $("f-q").value.trim().toLowerCase(), house = $("f-house").value, cat = $("f-cat").value,
+        pos = $("f-pos").value, stage = $("f-stage").value, sort = $("f-sort").value;
+    var terms = q.split(/\s+/).filter(Boolean);
+    var shown = bills.filter(function (b) {
+      if (house && b.house !== house) return false;
+      if (cat && (b.categories || []).indexOf(cat) < 0) return false;
+      if (pos === "(none)" ? b.position : (pos && b.position !== pos)) return false;
+      if (stage && b.stage !== stage) return false;
+      return terms.every(function (t) { return b._h.indexOf(t) >= 0; });
+    });
+    var byNum = function (a, b) { return a.measure_type < b.measure_type ? -1 : a.measure_type > b.measure_type ? 1 : a.number - b.number; };
+    shown.sort(function (a, b) {
+      if (sort === "action") return (b.last_action_date || "").localeCompare(a.last_action_date || "") || byNum(a, b);
+      if (sort === "intro") return (b.introduced || "").localeCompare(a.introduced || "") || byNum(a, b);
+      if (sort === "commentary") return (!!b.commentary_html - !!a.commentary_html) || ((b.third_party || []).length - (a.third_party || []).length) || byNum(a, b);
+      return byNum(a, b);
+    });
+    $("list").innerHTML = shown.length ? shown.map(card).join("") : '<div class="none">No bills match these filters.</div>';
+    $("count").textContent = shown.length === bills.length ? bills.length + " bills" : shown.length + " of " + bills.length + " bills";
+    $("expand").textContent = "Expand all";
+  }
+
+  function fillSelect(id, values) {
+    var sel = $(id);
+    values.forEach(function (v) { var o = document.createElement("option"); o.textContent = v; sel.appendChild(o); });
+  }
+
+  function stats(d) {
+    var n = function (f) { return bills.filter(f).length; };
+    var items = [
+      [bills.length, "Bills tracked"],
+      [n(function (b) { return b.house === "Assembly"; }), "Assembly"],
+      [n(function (b) { return b.house === "Senate"; }), "Senate"],
+      [n(function (b) { return ["Chaptered", "Adopted"].indexOf(b.stage) >= 0; }), "Enacted / adopted"],
+      [n(function (b) { return b.commentary_html; }), "With analysis"]
+    ];
+    $("stats").innerHTML = items.map(function (i) { return '<div class="stat"><b>' + i[0] + "</b><span>" + i[1] + "</span></div>"; }).join("");
+    $("updated").textContent = "Bill data as of " + fmtDate(d.data_updated) + ".";
+  }
+
+  fetch(DATA_URL, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    bills = d.bills.map(function (b) { b._h = haystack(b); return b; });
+    var cats = {}; bills.forEach(function (b) { (b.categories || []).forEach(function (c) { cats[c] = 1; }); });
+    fillSelect("f-cat", Object.keys(cats).sort());
+    var pos = {}; bills.forEach(function (b) { if (b.position) pos[b.position] = 1; });
+    fillSelect("f-pos", ["Support", "Oppose", "Concerns", "Watch", "Neutral"].filter(function (p) { return pos[p]; }).concat(["(none)"]));
+    var st = {}; bills.forEach(function (b) { st[b.stage] = 1; });
+    fillSelect("f-stage", STAGES.filter(function (s) { return st[s]; }).concat(Object.keys(st).filter(function (s) { return STAGES.indexOf(s) < 0; })));
+    stats(d);
+    render();
+    if (location.hash) {
+      var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+    }
+  }).catch(function (e) {
+    $("list").innerHTML = '<div class="none">Could not load bill data (' + esc(e.message) + ").</div>";
+  });
+
+  ["f-q", "f-house", "f-cat", "f-pos", "f-stage", "f-sort"].forEach(function (id) { $(id).addEventListener("input", render); });
+  $("reset").addEventListener("click", function () {
+    ["f-q", "f-house", "f-cat", "f-pos", "f-stage"].forEach(function (id) { $(id).value = ""; });
+    $("f-sort").value = "num"; render();
+  });
+  $("expand").addEventListener("click", function () {
+    var all = document.querySelectorAll("#list details"), open = this.textContent === "Expand all";
+    all.forEach(function (d) { d.open = open; });
+    this.textContent = open ? "Collapse all" : "Expand all";
+  });
+  window.addEventListener("hashchange", function () {
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.tagName === "DETAILS") { el.open = true; }
+  });
+})();
+</script>
+</body>
+</html>

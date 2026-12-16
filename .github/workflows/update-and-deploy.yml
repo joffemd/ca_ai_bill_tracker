@@ -1,0 +1,70 @@
+name: Update bills and deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 13 * * *"   # nightly, about 5:17 a.m. Pacific
+  workflow_dispatch:
+    inputs:
+      update:
+        description: "Pull fresh bill data from the Legislature before deploying"
+        type: boolean
+        default: true
+      inspect:
+        description: "Print the contents of the Legislature's download (debugging)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tracker
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Update bill data from leginfo bulk download
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.update)
+        run: python scripts/update_bills.py ${{ inputs.inspect && '--inspect' || '' }}
+
+      - name: Commit updated data
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.update)
+        run: |
+          git config user.name "tracker-bot"
+          git config user.email "tracker-bot@users.noreply.github.com"
+          git add data/bills.json commentary/
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Nightly bill data update $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Build site
+        run: python scripts/build.py --out _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

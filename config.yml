@@ -1,0 +1,10 @@
+# Settings for the nightly bill update (scripts/update_bills.py)
+
+# First year of the two-year legislative session
+session_start_year: 2027
+
+# A bill is added to the tracker when any version of its text contains one of
+# these phrases (case-insensitive). Bills you add by creating a file in
+# commentary/ are tracked regardless.
+keywords:
+  - artificial intelligence
