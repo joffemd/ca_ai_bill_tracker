@@ -11,10 +11,6 @@ on:
         description: "Pull fresh bill data from the Legislature before deploying"
         type: boolean
         default: true
-      inspect:
-        description: "Print the contents of the Legislature's download (debugging)"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -37,7 +33,7 @@ jobs:
 
       - name: Update bill data from leginfo bulk download
         if: github.event_name != 'workflow_dispatch' || inputs.update
-        run: python scripts/update_bills.py ${{ inputs.inspect && '--inspect' || '' }}
+        run: python scripts/update_bills.py
 
       - name: Commit updated data
         if: github.event_name != 'workflow_dispatch' || inputs.update

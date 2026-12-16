@@ -4,7 +4,7 @@
 session_start_year: 2027
 
 # A bill is added to the tracker when any version of its text contains one of
-# these phrases (case-insensitive). Bills you add by creating a file in
-# commentary/ are tracked regardless.
+# these phrases (case-insensitive). Bills you add as a row in tracker.xlsx
+# are tracked regardless.
 keywords:
   - artificial intelligence
