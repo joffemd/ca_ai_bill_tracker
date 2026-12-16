@@ -11,8 +11,7 @@ XML. This script:
      in config.yml, plus any bill listed in tracker.xlsx,
   3. rebuilds the official fields for those bills (authors, topic, digest,
      status, last action), and
-  4. writes data/bills.json and updates the gray (official) columns of
-     tracker.xlsx, adding a row for each newly found bill.
+  4. writes data/bills.json and a plain list, data/bills.csv.
 
 Bills already in data/bills.json are never dropped, even if a later
 amendment removes the keyword.
@@ -286,7 +285,7 @@ def run(args):
     existing = json.load(open(data_path)) if os.path.exists(data_path) else {"bills": []}
     keep = {b["leg_id"] for b in existing["bills"]}
     sheet_path = os.path.join(ROOT, "tracker.xlsx")
-    sheet_rows, _, _ = sheet.read(sheet_path)
+    sheet_rows = sheet.read(sheet_path)[0] if os.path.exists(sheet_path) else {}
     for bid in sheet_rows:
         mt, num = bid.split("-")
         keep.add(f"{session_prefix}0{mt}{num}")
@@ -368,13 +367,14 @@ def run(args):
         json.dump(payload, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
-    # bring the spreadsheet's gray columns up to date and add rows for new bills
-    def stale(r):
-        row = sheet_rows.get(r["id"])
-        return (not row or row["topic"] != r["topic"] or row["authors"] != ", ".join(r["authors"]))
-    if changed or any(stale(r) for r in out) or args.force_sheet:
-        added = sheet.sync_official(sheet_path, out)
-        log(f"Updated tracker.xlsx ({len(added)} new rows: {', '.join(added) or 'none'})")
+    # a plain list of tracked bills, handy for spotting new ones to comment on
+    import csv
+    with open(os.path.join(ROOT, "data", "bills.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["Bill", "Topic", "Authors", "Introduced", "Stage", "Last action date", "Last action", "Leginfo link"])
+        for r in out:
+            w.writerow([r["id"], r["topic"], ", ".join(r["authors"]), r["introduced"], r["stage"],
+                        r["last_action_date"], r["last_action"], r["links"]["bill"]])
     log(f"Wrote {len(out)} bills")
 
 
@@ -383,6 +383,5 @@ if __name__ == "__main__":
     ap.add_argument("--inspect", action="store_true", help="print download listing and table headers")
     ap.add_argument("--zip", help="use a local pubinfo zip instead of downloading")
     ap.add_argument("--reuse", action="store_true", help="reuse a previously downloaded zip in the temp dir")
-    ap.add_argument("--force-sheet", action="store_true", help="rewrite the spreadsheet's official columns even if nothing changed")
     ap.add_argument("--dry-run", action="store_true", help="print the result instead of writing files")
     run(ap.parse_args())
