@@ -13,29 +13,22 @@
       "authors": [
         "Bauer-Kahan (A)"
       ],
-      "principal_coauthors": [],
-      "coauthors": [],
-      "topic": "",
-      "introduced": "",
-      "fiscal_committee": false,
-      "urgency": false,
-      "vote_required": "Majority",
+      "principal_coauthors": [
+        "Padilla (S)"
+      ],
+      "coauthors": [
+        "Rivas (A)"
+      ],
+      "topic": "AI Safety Standards, Uniform Review, and Enforcement (ASSURE) Act.",
+      "introduced": "2026-12-07",
+      "fiscal_committee": true,
+      "urgency": true,
+      "vote_required": "2/3",
       "stage": "Introduced",
       "location": "Assembly",
       "last_action_date": "2026-12-08",
-      "last_action": "From printer.  May be heard in committee  January  7.",
-      "recent_history": [
-        {
-          "date": "2026-12-08",
-          "action": "From printer.  May be heard in committee  January  7."
-        },
-        {
-          "date": "2026-12-07",
-          "action": "Read first time.  To print."
-        }
-      ],
+      "last_action": "From printer. May be heard in committee January 7.",
       "digest": "This bill would make various revisions and additions to the TFAIA and would recast the TFAIA as the AI Safety Standards, Uniform Review, and Enforcement (ASSURE) Act. In this regard, the bill would, among other revisions, alter the required elements of the transparency report and frontier AI framework. The bill would limit the frontier developers required to publish a transparency report to a large frontier developer. The bill would require a large frontier developer, on or before February 1, 2028, and annually thereafter, to publish on its internet website its “safety investment ratio,” defined as the percentage of its total expenditures on artificial intelligence research and development that is dedicated to evaluating or mitigating catastrophic risks.",
-      "keyword_in_text": false,
       "links": {
         "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB1",
         "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB1",
@@ -43,7 +36,7 @@
         "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB1",
         "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB1"
       },
-      "source": "pubinfo bulk data"
+      "source": "leginfo search, 2026-12-16"
     },
     {
       "id": "AB-13",
@@ -283,24 +276,20 @@
         "Lowenthal (A)"
       ],
       "principal_coauthors": [],
-      "coauthors": [],
-      "topic": "",
-      "introduced": "",
+      "coauthors": [
+        "McNerney (S)",
+        "Ortega (A)"
+      ],
+      "topic": "Surveillance pricing.",
+      "introduced": "2026-12-11",
       "fiscal_committee": false,
       "urgency": false,
       "vote_required": "Majority",
       "stage": "Introduced",
       "location": "Assembly",
-      "last_action_date": "2026-12-11",
-      "last_action": "Introduced.  To print.",
-      "recent_history": [
-        {
-          "date": "2026-12-11",
-          "action": "Introduced.  To print."
-        }
-      ],
+      "last_action_date": "2026-12-12",
+      "last_action": "From printer. May be heard in committee January 11.",
       "digest": "This bill would state the intent of the Legislature to pass legislation to prohibit surveillance pricing and would make related findings and declarations.",
-      "keyword_in_text": false,
       "links": {
         "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB78",
         "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB78",
@@ -308,7 +297,7 @@
         "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB78",
         "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB78"
       },
-      "source": "pubinfo bulk data"
+      "source": "leginfo search, 2026-12-16"
     },
     {
       "id": "AB-79",
@@ -322,23 +311,16 @@
       ],
       "principal_coauthors": [],
       "coauthors": [],
-      "topic": "",
-      "introduced": "",
-      "fiscal_committee": false,
+      "topic": "Department of Technology: high-risk automated decision systems: inventory.",
+      "introduced": "2026-12-11",
+      "fiscal_committee": true,
       "urgency": false,
       "vote_required": "Majority",
       "stage": "Introduced",
       "location": "Assembly",
-      "last_action_date": "2026-12-11",
-      "last_action": "Introduced.  To print.",
-      "recent_history": [
-        {
-          "date": "2026-12-11",
-          "action": "Introduced.  To print."
-        }
-      ],
+      "last_action_date": "2026-12-12",
+      "last_action": "From printer. May be heard in committee January 11.",
       "digest": "Existing law requires the Department of Technology, in coordination with other interagency bodies, to conduct a comprehensive inventory of all high-risk automated decision systems that have been proposed for use, development, or procurement by, or are being used, developed, or procured by, state agencies. This bill would, instead, require the department to submit the inventory report annually until January 1, 2034, as provided.",
-      "keyword_in_text": false,
       "links": {
         "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB79",
         "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB79",
@@ -346,7 +328,7 @@
         "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB79",
         "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB79"
       },
-      "source": "pubinfo bulk data"
+      "source": "leginfo search, 2026-12-16"
     },
     {
       "id": "AB-91",
@@ -734,35 +716,16 @@
       ],
       "principal_coauthors": [],
       "coauthors": [],
-      "topic": "",
-      "introduced": "",
+      "topic": "Standing Rules of the Senate, 2027–28 Regular Session.",
+      "introduced": "2026-12-07",
       "fiscal_committee": false,
       "urgency": false,
       "vote_required": "Majority",
-      "stage": "Adopted",
+      "stage": "Introduced",
       "location": "Senate",
       "last_action_date": "2026-12-07",
       "last_action": "(Corrected December 9).",
-      "recent_history": [
-        {
-          "date": "2026-12-07",
-          "action": "(Corrected December 9)."
-        },
-        {
-          "date": "2026-12-07",
-          "action": "Read. Adopted. (Ayes 31. Noes  8.)"
-        },
-        {
-          "date": "2026-12-07",
-          "action": "Held at desk."
-        },
-        {
-          "date": "2026-12-07",
-          "action": "Introduced."
-        }
-      ],
       "digest": "Resolves that the listed rules be adopted as the Standing Rules of the Senate for the 2027–28 Regular Session. The rules text mentions artificial intelligence.",
-      "keyword_in_text": false,
       "links": {
         "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SR4",
         "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SR4",
@@ -770,7 +733,7 @@
         "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SR4",
         "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SR4"
       },
-      "source": "pubinfo bulk data"
+      "source": "leginfo search, 2026-12-16"
     }
   ]
 }
