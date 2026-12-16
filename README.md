@@ -8,56 +8,30 @@ Live site: https://joffemd.github.io/ca_ai_bill_tracker/
 
 | What | Where | Who updates it |
 |---|---|---|
-| Official bill data (authors, topic, digest, status, last action) | `data/bills.json` | Automatically, nightly, from the Legislature's [bulk data downloads](https://downloads.leginfo.legislature.ca.gov/) |
-| Your analysis, position, categories, outside links | `commentary/<BILL>.yml` (one file per bill) | You, by hand |
+| Your analysis, position, categories, outside links | `tracker.xlsx` (yellow columns) | You |
+| Official bill data (topic, authors, stage, last action) | `tracker.xlsx` gray columns and `data/bills.json` | Automatically, from the Legislature's [bulk data downloads](https://downloads.leginfo.legislature.ca.gov/) |
 | The page | `site/index.html` | Rarely |
 | Which phrases qualify a bill | `config.yml` | Rarely |
 
-Every night a GitHub Action downloads the session database, adds any new bill whose text mentions a keyword, refreshes status on all tracked bills, creates an empty commentary file for each new bill, and redeploys the site. It never touches what you've written in `commentary/`.
+Every night, and after every upload, a GitHub Action downloads the session database, adds a row to `tracker.xlsx` for any new bill whose text mentions a keyword, refreshes the gray columns for every bill, and redeploys the site. It never changes the yellow columns.
 
-Any commit (including an edit made in GitHub's web editor) also rebuilds and redeploys the site within a couple of minutes.
+## Editing the spreadsheet
 
-## Adding commentary or outside links
+1. On GitHub, click `tracker.xlsx`, then the download button, so you start from the latest copy (the nightly update adds rows).
+2. Edit in Excel. The **Instructions** tab explains each column. In short:
+   - **Bills** sheet, one row per bill: Show on site (Yes/No), Categories (separated by semicolons), Position, Priority, Summary, Commentary, Commentary author, Commentary date.
+   - Commentary: start a new paragraph with Alt+Enter; write links as `[anchor text](https://address)`.
+   - **Outside Commentary** sheet, one row per link: Bill, Title, Source, URL, Date, Stance.
+   - To add a bill, type its number (e.g. `AB-123`) in a new row. It appears on the site right away and its official data is filled in by the update that runs after the upload.
+3. Upload: on the repo's main page choose **Add file → Upload files**, drag in `tracker.xlsx` (same name), and click **Commit changes**. The site updates in about two minutes.
 
-1. Open the bill's file in `commentary/`, e.g. `commentary/AB-1.yml`, and click the pencil icon.
-2. Fill in the fields. Example:
-
-```yaml
-bill: AB-1
-published: true
-categories: ["Frontier model safety"]
-position: Oppose          # Support, Oppose, Concerns, Watch, Neutral, or blank
-priority: High            # High, Medium, Low, or blank
-summary: ""
-commentary: |
-  AB 1 would add a "safety investment ratio" disclosure on top of the
-  [Transparency in Frontier Artificial Intelligence Act](https://example.com) ...
-commentary_author: Marc Joffe
-commentary_date: 2027-01-12
-third_party:
-  - title: "Why California's ASSURE Act matters"
-    source: "Example Institute"
-    url: "https://example.org/article"
-    date: 2027-01-10
-    stance: Analysis
-```
-
-3. Commit. The site updates in a couple of minutes. If a file has a formatting problem, the build log (Actions tab) prints a warning naming the file.
-
-Notes:
-- `commentary` and `summary` accept Markdown, so links are written `[anchor text](https://url)`.
-- Keep the two-space indentation under `third_party:` and the `|` after `commentary:`.
-- Set `published: false` to hide a bill that matched the keyword but isn't really about AI.
-
-## Adding a bill the keyword search missed
-
-Copy `commentary/_TEMPLATE.yml.txt` to `commentary/<BILL>.yml` (e.g. `commentary/AB-123.yml`), fill in `bill: AB-123`, and commit. The next nightly run pulls its official data. To run the update immediately: Actions tab → "Update bills and deploy site" → Run workflow.
+If something in the sheet can't be read (a bad bill number, a link with no URL), the run still publishes and the problem appears as a yellow warning on the run's page under the Actions tab.
 
 ## Running locally
 
 ```
 pip install -r requirements.txt
-python scripts/update_bills.py     # refresh data/bills.json (downloads the session database)
+python scripts/update_bills.py     # refresh data/bills.json and tracker.xlsx (downloads the session database)
 python scripts/build.py            # writes _site/
 python -m http.server -d _site 8000
 ```

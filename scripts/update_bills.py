@@ -8,11 +8,11 @@ XML. This script:
 
   1. downloads the current session zip,
   2. finds every bill whose text (any version) contains one of the keywords
-     in config.yml, plus any bill that has a file in commentary/,
+     in config.yml, plus any bill listed in tracker.xlsx,
   3. rebuilds the official fields for those bills (authors, topic, digest,
      status, last action), and
-  4. writes data/bills.json and creates an empty commentary/<BILL>.yml stub
-     for each newly found bill.
+  4. writes data/bills.json and updates the gray (official) columns of
+     tracker.xlsx, adding a row for each newly found bill.
 
 Bills already in data/bills.json are never dropped, even if a later
 amendment removes the keyword.
@@ -35,6 +35,9 @@ import zipfile
 
 import requests
 import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sheet  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOWNLOADS = "https://downloads.leginfo.legislature.ca.gov/"
@@ -282,11 +285,11 @@ def run(args):
     data_path = os.path.join(ROOT, "data", "bills.json")
     existing = json.load(open(data_path)) if os.path.exists(data_path) else {"bills": []}
     keep = {b["leg_id"] for b in existing["bills"]}
-    for p in os.listdir(os.path.join(ROOT, "commentary")):
-        if p.endswith(".yml"):
-            m = re.match(r"([A-Z]+)-(\d+)\.yml$", p, re.I)
-            if m:
-                keep.add(f"{session_prefix}0{m.group(1).upper()}{int(m.group(2))}")
+    sheet_path = os.path.join(ROOT, "tracker.xlsx")
+    sheet_rows, _, _ = sheet.read(sheet_path)
+    for bid in sheet_rows:
+        mt, num = bid.split("-")
+        keep.add(f"{session_prefix}0{mt}{num}")
 
     matched = {}
     for bid, vs in versions.items():
@@ -365,18 +368,14 @@ def run(args):
         json.dump(payload, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
-    new = 0
-    for r in out:
-        p = os.path.join(ROOT, "commentary", r["id"] + ".yml")
-        if not os.path.exists(p):
-            new += 1
-            with open(p, "w", encoding="utf-8") as f:
-                f.write(STUB.format(id=r["id"], topic=r["topic"]))
-    log(f"Wrote {len(out)} bills ({new} new commentary stubs)")
-
-
-STUB = open(os.path.join(ROOT, "commentary", "_TEMPLATE.yml.txt"), encoding="utf-8").read() if os.path.exists(
-    os.path.join(ROOT, "commentary", "_TEMPLATE.yml.txt")) else "bill: {id}\n"
+    # bring the spreadsheet's gray columns up to date and add rows for new bills
+    def stale(r):
+        row = sheet_rows.get(r["id"])
+        return (not row or row["topic"] != r["topic"] or row["authors"] != ", ".join(r["authors"]))
+    if changed or any(stale(r) for r in out) or args.force_sheet:
+        added = sheet.sync_official(sheet_path, out)
+        log(f"Updated tracker.xlsx ({len(added)} new rows: {', '.join(added) or 'none'})")
+    log(f"Wrote {len(out)} bills")
 
 
 if __name__ == "__main__":
@@ -384,5 +383,6 @@ if __name__ == "__main__":
     ap.add_argument("--inspect", action="store_true", help="print download listing and table headers")
     ap.add_argument("--zip", help="use a local pubinfo zip instead of downloading")
     ap.add_argument("--reuse", action="store_true", help="reuse a previously downloaded zip in the temp dir")
+    ap.add_argument("--force-sheet", action="store_true", help="rewrite the spreadsheet's official columns even if nothing changed")
     ap.add_argument("--dry-run", action="store_true", help="print the result instead of writing files")
     run(ap.parse_args())

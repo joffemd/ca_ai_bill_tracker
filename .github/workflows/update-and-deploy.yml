@@ -36,20 +36,20 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Update bill data from leginfo bulk download
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.update)
+        if: github.event_name != 'workflow_dispatch' || inputs.update
         run: python scripts/update_bills.py ${{ inputs.inspect && '--inspect' || '' }}
 
       - name: Commit updated data
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.update)
+        if: github.event_name != 'workflow_dispatch' || inputs.update
         run: |
           git config user.name "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
-          git add data/bills.json commentary/
+          git add data/bills.json tracker.xlsx
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Nightly bill data update $(date -u +%Y-%m-%d)"
-            git push
+            git commit -m "Bill data update $(date -u +%Y-%m-%d)"
+            git pull --rebase -q && git push
           fi
 
       - name: Build site

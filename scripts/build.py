@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""Merge official bill data (data/bills.json) with hand-written commentary
-(commentary/*.yml) and write the static site to _site/.
+"""Merge official bill data (data/bills.json) with the hand-edited
+spreadsheet (tracker.xlsx) and write the static site to _site/.
 
 Usage: python scripts/build.py [--out _site]
 """
 import argparse
 import datetime as dt
-import glob
 import json
 import os
+import re
 import shutil
 import sys
 
 import markdown
-import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sheet  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-POSITIONS = {"Support", "Oppose", "Concerns", "Watch", "Neutral", ""}
 
 
 def md(text):
@@ -25,49 +26,52 @@ def md(text):
     text = str(text or "").strip()
     if not text:
         return ""
+    text = re.sub(r"\r?\n(?!\r?\n)", "\n\n", text)
     html = markdown.markdown(text, extensions=["extra", "sane_lists"])
     # open outside links in a new tab
     return html.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
 
 
 def load_commentary():
-    out, problems = {}, []
-    for path in sorted(glob.glob(os.path.join(ROOT, "commentary", "*.yml"))):
-        name = os.path.basename(path)
-        try:
-            c = yaml.safe_load(open(path, encoding="utf-8")) or {}
-        except yaml.YAMLError as e:
-            problems.append(f"{name}: YAML error: {e}")
-            continue
-        bid = str(c.get("bill") or name[:-4]).upper().replace(" ", "-")
-        pos = (c.get("position") or "").strip().title()
-        if pos not in POSITIONS:
-            problems.append(f"{name}: unknown position '{pos}' (use Support, Oppose, Concerns, Watch, Neutral)")
-        links = []
-        for i, t in enumerate(c.get("third_party") or []):
-            if not isinstance(t, dict) or not t.get("url"):
-                problems.append(f"{name}: third_party item {i + 1} needs a url")
-                continue
-            links.append({
-                "title": str(t.get("title") or t["url"]),
-                "source": str(t.get("source") or ""),
-                "url": str(t["url"]),
-                "date": str(t.get("date") or ""),
-                "stance": str(t.get("stance") or ""),
-            })
-        links.sort(key=lambda x: x["date"], reverse=True)
+    rows, links, problems = sheet.read(os.path.join(ROOT, "tracker.xlsx"))
+    by_bill = {}
+    for l in links:
+        by_bill.setdefault(l["bill"], []).append({k: v for k, v in l.items() if k != "bill"})
+    out = {}
+    for bid, c in rows.items():
+        tp = sorted(by_bill.get(bid, []), key=lambda x: x["date"], reverse=True)
         out[bid] = {
-            "published": c.get("published", True) is not False,
-            "categories": [str(x) for x in (c.get("categories") or [])],
-            "position": pos,
-            "priority": str(c.get("priority") or "").strip().title(),
-            "summary_html": md(c.get("summary")),
-            "commentary_html": md(c.get("commentary")),
-            "commentary_author": str(c.get("commentary_author") or ""),
-            "commentary_date": str(c.get("commentary_date") or ""),
-            "third_party": links,
+            "published": c["published"],
+            "categories": c["categories"],
+            "position": c["position"],
+            "priority": c["priority"],
+            "summary_html": md(c["summary"]),
+            "commentary_html": md(c["commentary"]),
+            "commentary_author": c["commentary_author"],
+            "commentary_date": c["commentary_date"],
+            "third_party": tp,
+            "_typed": {"topic": c["topic"], "authors": c["authors"]},
         }
     return out, problems
+
+
+def placeholder(bid, typed):
+    """A bill typed into the sheet that has no official data yet."""
+    mt, num = bid.split("-")
+    leg = f"202720280{mt}{num}"
+    base = "https://leginfo.legislature.ca.gov/faces/"
+    return {
+        "id": bid, "leg_id": leg, "measure_type": mt, "number": int(num),
+        "house": "Assembly" if mt.startswith("A") else "Senate",
+        "authors": [a.strip() for a in typed.get("authors", "").split(",") if a.strip()],
+        "principal_coauthors": [], "coauthors": [],
+        "topic": typed.get("topic") or bid.replace("-", " "),
+        "introduced": "", "fiscal_committee": False, "urgency": False, "vote_required": "",
+        "stage": "Pending data", "location": "", "last_action_date": "",
+        "last_action": "Official data will appear after the next update.", "digest": "",
+        "links": {k: base + f"bill{p}Client.xhtml?bill_id=" + leg for k, p in
+                  [("bill", "Nav"), ("text", "Text"), ("status", "Status"), ("history", "History"), ("analysis", "Analysis")]},
+    }
 
 
 def main():
@@ -79,16 +83,14 @@ def main():
     commentary, problems = load_commentary()
 
     bills = []
-    seen = set()
-    for b in data["bills"]:
-        c = commentary.get(b["id"], {})
-        seen.add(b["id"])
+    official = {b["id"]: b for b in data["bills"]}
+    for bid in list(official) + [x for x in commentary if x not in official]:
+        c = commentary.get(bid, {})
         if c and not c["published"]:
             continue
-        bills.append({**b, **{k: v for k, v in c.items() if k != "published"}})
-    for bid in commentary:
-        if bid not in seen:
-            problems.append(f"commentary/{bid}.yml has no matching bill in data/bills.json yet (the nightly update will add it if the bill exists)")
+        b = official.get(bid) or placeholder(bid, c.get("_typed", {}))
+        bills.append({**b, **{k: v for k, v in c.items() if k not in ("published", "_typed")}})
+    bills.sort(key=lambda b: (b["measure_type"], b["number"]))
 
     os.makedirs(args.out, exist_ok=True)
     payload = {
@@ -114,7 +116,7 @@ def main():
                         b.get("position", ""), b.get("priority", ""), len(b.get("third_party", [])), b["links"]["bill"]])
 
     for p in problems:
-        print("WARNING:", p, file=sys.stderr)
+        print(("::warning::" if os.environ.get("GITHUB_ACTIONS") else "WARNING: ") + p, file=sys.stderr)
     print(f"Built {len(bills)} bills into {args.out}")
 
 
