@@ -71,26 +71,50 @@ def load_config():
     return cfg
 
 
-def parse_dat(raw, table):
-    """Parse a pubinfo .dat file: tab separated, each value wrapped in backticks, NULL for null."""
-    cols = COLS[table]
-    text = raw.decode("utf-8", errors="replace")
-    rows = []
-    # records end with a newline that follows a closing backtick (values can contain newlines)
-    for rec in re.split(r"(?<=`|L)\r?\n(?=`)", text):
-        if not rec.strip():
+def split_fields(line):
+    out = []
+    for v in line.split("\t"):
+        v = v.strip("\r")
+        if v == "NULL" or v == "":
+            out.append(None)
+        elif len(v) >= 2 and v[0] == "`" and v[-1] == "`":
+            out.append(v[1:-1])
+        else:
+            out.append(v)
+    return out
+
+
+def parse_dat(raw, table, cols=None):
+    """Parse a pubinfo .dat file: one record per line, tab separated, strings
+    wrapped in backticks, numbers and dates bare, NULL for null. A string value
+    containing a newline continues onto the next line, so short lines are joined."""
+    cols = cols or COLS[table]
+    rows, buf = [], ""
+    for line in raw.decode("utf-8", errors="replace").split("\n"):
+        buf = buf + "\n" + line if buf else line
+        if buf.count("\t") + 1 < len(cols):
             continue
-        vals = []
-        for v in rec.rstrip("\r\n").split("\t"):
-            v = v.strip()
-            if v == "NULL":
-                vals.append(None)
-            else:
-                vals.append(v[1:-1] if v.startswith("`") and v.endswith("`") else v)
-        if len(vals) < len(cols):
-            vals += [None] * (len(cols) - len(vals))
-        rows.append(dict(zip(cols, vals[: len(cols)])))
-    return rows
+        vals = split_fields(buf)
+        buf = ""
+        rows.append(dict(zip(cols, vals + [None] * (len(cols) - len(vals)))))
+    return [r for r in rows if any(r.values())]
+
+
+def location_names(z):
+    """Map location codes (e.g. committee codes) to their descriptions using LOCATION_CODE_TBL."""
+    m = member(z, "LOCATION_CODE_TBL.dat")
+    names = {}
+    if not m:
+        return names
+    for line in z.read(m).decode("utf-8", "replace").split("\n"):
+        vals = [v for v in split_fields(line) if v]
+        strs = [v for v in vals if not re.match(r"^[\d\-: .]+$", v)]
+        if len(strs) >= 2:
+            desc = max(strs, key=len)
+            for v in strs:
+                if v != desc and len(v) <= 12:
+                    names.setdefault(v, desc)
+    return names
 
 
 def member(z, name):
@@ -167,7 +191,7 @@ def stage_of(bill, history):
     other = "senate" if origin == "assembly" else "assembly"
     if f"in {other}" in acts or re.search(r"\bpassed\b.*\bto (the )?" + other, acts):
         return "In second house"
-    if "committee" in status or "referred to com" in acts or "re-referred" in acts:
+    if "committee" in status or "referred to com" in acts or "re-referred" in acts or "hearing" in status:
         return "In committee"
     return "Introduced"
 
@@ -224,6 +248,18 @@ def run(args):
     for h in tables["BILL_HISTORY_TBL"]:
         if h["bill_id"] in bills:
             history.setdefault(h["bill_id"], []).append(h)
+
+    locs = location_names(z)
+
+    def where(b):
+        house = (b.get("current_house") or ("Assembly" if b["measure_type"].startswith("A") else "Senate")).strip()
+        sec = (b.get("current_secondary_loc") or b.get("current_location") or "").strip()
+        if sec and sec.lower() not in ("desk", "floor"):
+            return f"{house}: {locs.get(sec, sec)}"
+        return f"{house} {sec.lower()}" if sec else house
+
+    if len(bills) < 10:
+        raise SystemExit(f"Only {len(bills)} bills parsed from BILL_TBL; refusing to write (format change?)")
 
     lob_names = {os.path.basename(n).lower(): n for n in z.namelist() if n.lower().endswith(".lob")}
 
@@ -290,16 +326,17 @@ def run(args):
             "authors": names("LEAD_AUTHOR"),
             "principal_coauthors": names("PRINCIPAL_COAUTHOR"),
             "coauthors": names("COAUTHOR"),
-            "topic": (latest.get("subject") or "").strip(),
+            "topic": (latest.get("subject") or "").strip() or (old.get(bid) or {}).get("topic", ""),
             "introduced": iso(vs[0]["bill_version_action_date"]) if vs else "",
             "fiscal_committee": (latest.get("fiscal_committee") or "").upper() == "YES",
             "urgency": (latest.get("urgency") or "").upper() == "YES",
             "vote_required": "2/3" if "2/3" in (latest.get("vote_required") or "") else (latest.get("vote_required") or "Majority").title(),
             "stage": stage_of(b, hist),
-            "location": (b.get("current_location") or b.get("current_house") or "").replace("CX", "Committee ").strip() or ("Assembly" if mt.startswith("A") else "Senate"),
+            "location": where(b),
+            "status": (b.get("current_status") or "").strip(),
             "last_action_date": iso(last.get("action_date")),
-            "last_action": (last.get("action") or "").strip(),
-            "recent_history": [{"date": iso(h["action_date"]), "action": (h.get("action") or "").strip()} for h in hist[-5:]][::-1],
+            "last_action": re.sub(r"\s+", " ", last.get("action") or "").strip(),
+            "recent_history": [{"date": iso(h["action_date"]), "action": re.sub(r"\s+", " ", h.get("action") or "").strip()} for h in hist[-5:]][::-1],
             "digest": digest_of(xml) or (old.get(bid) or {}).get("digest", ""),
             "keyword_in_text": bid in matched,
             "links": {k: LEGINFO + f"bill{p}Client.xhtml?bill_id=" + bid for k, p in
@@ -311,7 +348,11 @@ def run(args):
         out.append(rec)
 
     out.sort(key=lambda r: (r["measure_type"], r["number"]))
-    payload = {"session": session, "updated": dt.date.today().isoformat(), "keyword": ", ".join(cfg["keywords"]), "bills": out}
+    changed = [{k: v for k, v in r.items() if k != "source"} for r in out] != \
+        [{k: v for k, v in r.items() if k != "source"} for r in existing["bills"]]
+    updated = dt.date.today().isoformat() if changed else existing.get("updated", dt.date.today().isoformat())
+    payload = {"session": session, "updated": updated, "checked": dt.date.today().isoformat(),
+               "keyword": ", ".join(cfg["keywords"]), "bills": out}
 
     if args.dry_run:
         json.dump(payload, sys.stdout, indent=2, ensure_ascii=False)

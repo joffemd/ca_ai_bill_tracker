@@ -221,7 +221,7 @@
       [n(function (b) { return b.commentary_html; }), "With analysis"]
     ];
     $("stats").innerHTML = items.map(function (i) { return '<div class="stat"><b>' + i[0] + "</b><span>" + i[1] + "</span></div>"; }).join("");
-    $("updated").textContent = "Bill data as of " + fmtDate(d.data_updated) + ".";
+    $("updated").textContent = "Bill data last changed " + fmtDate(d.data_updated) + "; last checked " + fmtDate(d.data_checked) + ".";
   }
 
   fetch(DATA_URL, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {

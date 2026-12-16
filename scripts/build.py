@@ -92,6 +92,7 @@ def main():
     payload = {
         "session": data.get("session"),
         "data_updated": data.get("updated"),
+        "data_checked": data.get("checked") or data.get("updated"),
         "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "bills": bills,
     }
