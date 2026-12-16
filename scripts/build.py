@@ -20,7 +20,9 @@ POSITIONS = {"Support", "Oppose", "Concerns", "Watch", "Neutral", ""}
 
 
 def md(text):
-    text = (text or "").strip()
+    if isinstance(text, (list, tuple)):
+        text = "\n\n".join(str(t) for t in text if t is not None)
+    text = str(text or "").strip()
     if not text:
         return ""
     html = markdown.markdown(text, extensions=["extra", "sane_lists"])
