@@ -255,7 +255,11 @@ def run(args):
         house = (b.get("current_house") or ("Assembly" if b["measure_type"].startswith("A") else "Senate")).strip()
         sec = (b.get("current_secondary_loc") or b.get("current_location") or "").strip()
         if sec and sec.lower() not in ("desk", "floor"):
-            return f"{house}: {locs.get(sec, sec)}"
+            name = locs.get(sec, sec)
+            name = re.sub(r"^(Sen|Asm)\.? ", "", name)
+            if name.lower() == "rules":
+                name = "Rules Committee"
+            return f"{house}: {name}"
         return f"{house} {sec.lower()}" if sec else house
 
     if len(bills) < 10:
@@ -330,7 +334,7 @@ def run(args):
             "introduced": iso(vs[0]["bill_version_action_date"]) if vs else "",
             "fiscal_committee": (latest.get("fiscal_committee") or "").upper() == "YES",
             "urgency": (latest.get("urgency") or "").upper() == "YES",
-            "vote_required": "2/3" if "2/3" in (latest.get("vote_required") or "") else (latest.get("vote_required") or "Majority").title(),
+            "vote_required": "2/3" if re.search(r"2/3|two.?thirds", latest.get("vote_required") or "", re.I) else (latest.get("vote_required") or "Majority").title(),
             "stage": stage_of(b, hist),
             "location": where(b),
             "status": (b.get("current_status") or "").strip(),

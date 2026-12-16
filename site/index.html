@@ -55,10 +55,13 @@
   #ai-tracker .commentary .byline { font-size: .82rem; color: var(--muted); }
   #ai-tracker .empty { color: var(--muted); font-style: italic; }
   #ai-tracker ul.links { margin: 0; padding: 0; list-style: none; }
-  #ai-tracker ul.links li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  #ai-tracker ul.links li { font-size: .92rem; padding: 6px 0; border-bottom: 1px dashed var(--line); }
   #ai-tracker ul.links li:last-child { border-bottom: 0; }
   #ai-tracker .src { color: var(--muted); font-size: .85rem; }
   #ai-tracker .digest { font-size: .92rem; color: #333; }
+  #ai-tracker details.more { display: inline; }
+  #ai-tracker details.more > summary { display: inline; cursor: pointer; color: var(--accent); }
+  #ai-tracker details.more[open] > summary { display: block; margin-bottom: 6px; }
   #ai-tracker dl.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; margin: 0; font-size: .9rem; }
   #ai-tracker dl.facts dt { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
   #ai-tracker dl.facts dd { margin: 0; }
@@ -123,6 +126,14 @@
 
   function people(list) { return (list || []).map(function (s) { return s.replace(/\s*\((A|S)\)$/, function (m, h) { return h === "A" ? " (Asm.)" : " (Sen.)"; }); }).join(", "); }
 
+  function digestHtml(t) {
+    t = t || "";
+    if (t.length <= 700) return '<p class="digest">' + esc(t) + "</p>";
+    var cut = t.lastIndexOf(". ", 600);
+    cut = cut > 200 ? cut + 1 : 600;
+    return '<p class="digest">' + esc(t.slice(0, cut)) + ' <details class="more"><summary>Read full digest</summary>' + esc(t.slice(cut)) + "</details></p>";
+  }
+
   function card(b) {
     var cats = (b.categories || []).map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("");
     var notes = [];
@@ -155,13 +166,14 @@
           (b.commentary_html ? b.commentary_html + (by ? '<div class="byline">' + by + "</div>" : "") : '<p class="empty">Analysis forthcoming.</p>') +
         "</section>" +
         "<section><h3>Outside commentary</h3>" + (links ? '<ul class="links">' + links + "</ul>" : '<p class="empty">None listed yet.</p>') + "</section>" +
-        '<section><h3>Legislative Counsel’s Digest</h3><p class="digest">' + esc(b.digest) + "</p></section>" +
+        '<section><h3>Legislative Counsel’s Digest</h3>' + digestHtml(b.digest) + "</section>" +
         (b.recent_history && b.recent_history.length ? '<section><h3>Recent actions</h3><ul class="links">' +
           b.recent_history.map(function (h) { return '<li><span class="src">' + fmtDate(h.date) + "</span> " + esc(h.action) + "</li>"; }).join("") +
           "</ul></section>" : "") +
         '<section><h3>Bill facts</h3><dl class="facts">' +
           "<div><dt>Introduced</dt><dd>" + fmtDate(b.introduced) + "</dd></div>" +
           "<div><dt>Current location</dt><dd>" + esc(b.location) + "</dd></div>" +
+          (b.status ? "<div><dt>Status</dt><dd>" + esc(b.status) + "</dd></div>" : "") +
           "<div><dt>Vote required</dt><dd>" + esc(b.vote_required) + "</dd></div>" +
           "<div><dt>Fiscal committee</dt><dd>" + (b.fiscal_committee ? "Yes" : "No") + "</dd></div>" +
           "<div><dt>Urgency clause</dt><dd>" + (b.urgency ? "Yes" : "No") + "</dd></div>" + co +
@@ -217,14 +229,15 @@
       [bills.length, "Bills tracked"],
       [n(function (b) { return b.house === "Assembly"; }), "Assembly"],
       [n(function (b) { return b.house === "Senate"; }), "Senate"],
-      [n(function (b) { return ["Chaptered", "Adopted"].indexOf(b.stage) >= 0; }), "Enacted / adopted"],
+      [n(function (b) { return b.stage === "Chaptered"; }), "Signed into law"],
       [n(function (b) { return b.commentary_html; }), "With analysis"]
     ];
     $("stats").innerHTML = items.map(function (i) { return '<div class="stat"><b>' + i[0] + "</b><span>" + i[1] + "</span></div>"; }).join("");
     $("updated").textContent = "Bill data last changed " + fmtDate(d.data_updated) + "; last checked " + fmtDate(d.data_checked) + ".";
   }
 
-  fetch(DATA_URL, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+  (window.AI_TRACKER_DATA ? Promise.resolve(window.AI_TRACKER_DATA) :
+    fetch(DATA_URL, { cache: "no-cache" }).then(function (r) { return r.json(); })).then(function (d) {
     bills = d.bills.map(function (b) { b._h = haystack(b); return b; });
     var cats = {}; bills.forEach(function (b) { (b.categories || []).forEach(function (c) { cats[c] = 1; }); });
     fillSelect("f-cat", Object.keys(cats).sort());
