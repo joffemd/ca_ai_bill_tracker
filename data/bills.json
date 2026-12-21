@@ -1,7 +1,7 @@
 {
   "session": "2027-2028",
-  "updated": "2026-12-16",
-  "checked": "2026-12-20",
+  "updated": "2026-12-21",
+  "checked": "2026-12-21",
   "keyword": "artificial intelligence",
   "bills": [
     {
@@ -385,9 +385,13 @@
       "stage": "Introduced",
       "location": "Assembly desk",
       "status": "Pending Referral",
-      "last_action_date": "2026-12-11",
-      "last_action": "Introduced. To print.",
+      "last_action_date": "2026-12-12",
+      "last_action": "From printer. May be heard in committee January 11.",
       "recent_history": [
+        {
+          "date": "2026-12-12",
+          "action": "From printer. May be heard in committee January 11."
+        },
         {
           "date": "2026-12-11",
           "action": "Introduced. To print."
@@ -424,9 +428,13 @@
       "stage": "Introduced",
       "location": "Assembly desk",
       "status": "Pending Referral",
-      "last_action_date": "2026-12-11",
-      "last_action": "Introduced. To print.",
+      "last_action_date": "2026-12-12",
+      "last_action": "From printer. May be heard in committee January 11.",
       "recent_history": [
+        {
+          "date": "2026-12-12",
+          "action": "From printer. May be heard in committee January 11."
+        },
         {
           "date": "2026-12-11",
           "action": "Introduced. To print."
@@ -461,10 +469,22 @@
       "urgency": false,
       "vote_required": "Majority",
       "stage": "Introduced",
-      "location": "Assembly",
-      "last_action_date": "2026-12-15",
-      "last_action": "Introduced. To print.",
-      "digest": "This bill would make technical, nonsubstantive changes to existing provisions governing utilization review by health care service plans and health insurers.",
+      "location": "Assembly desk",
+      "status": "Pending Referral",
+      "last_action_date": "2026-12-16",
+      "last_action": "From printer. May be heard in committee January 15.",
+      "recent_history": [
+        {
+          "date": "2026-12-16",
+          "action": "From printer. May be heard in committee January 15."
+        },
+        {
+          "date": "2026-12-15",
+          "action": "Introduced. To print."
+        }
+      ],
+      "digest": "Existing law, the Knox-Keene Health Care Service Plan Act of 1975, provides for the licensure and regulation of health care service plans by the Department of Managed Health Care. Existing law generally authorizes a health care service plan to use utilization review, under which a licensed physician or a licensed health care professional who is competent to evaluate specific clinical issues may approve, modify, delay, or deny requests for health care services based on medical necessity. For a request prior to or concurrent with the provision of health care services, existing law requires utilization review decisions to be made within 5 business days from the plan’s receipt of the information reasonably necessary and requested by the plan to make the determination, or within 72 hours if the enrollee faces an imminent and serious threat to their health or the normal timeframe would be detrimental to their life or health, as specified. This bill would make technical, nonsubstantive changes to those provisions.",
+      "keyword_in_text": true,
       "links": {
         "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB91",
         "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB91",
@@ -472,7 +492,50 @@
         "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB91",
         "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB91"
       },
-      "source": "leginfo search, 2026-12-16"
+      "source": "pubinfo bulk data"
+    },
+    {
+      "id": "AB-98",
+      "leg_id": "202720280AB98",
+      "session": "2027-2028",
+      "measure_type": "AB",
+      "number": 98,
+      "house": "Assembly",
+      "authors": [
+        "Zbur (A)"
+      ],
+      "principal_coauthors": [],
+      "coauthors": [],
+      "topic": "Financial institutions: artificial intelligence.",
+      "introduced": "2026-12-16",
+      "fiscal_committee": false,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Assembly desk",
+      "status": "Pending Referral",
+      "last_action_date": "2026-12-17",
+      "last_action": "From printer. May be heard in committee January 16.",
+      "recent_history": [
+        {
+          "date": "2026-12-17",
+          "action": "From printer. May be heard in committee January 16."
+        },
+        {
+          "date": "2026-12-16",
+          "action": "Introduced. To print."
+        }
+      ],
+      "digest": "Existing law, the Financial Institutions Law, regulates the activities of various financial entities, including commercial banks, industrial banks, trust companies, credit unions, and savings associations. Existing law establishes the Department of Financial Protection and Innovation, which is responsible for the administration and enforcement of specified laws relating to various financial institutions and financial services. This bill would state the intent of the Legislature to enact legislation to regulate financial transactions and account activity initiated, facilitated, or undertaken by an artificial intelligence system or agent, as provided. In this regard, the bill would state the intent that the legislation establish certain requirements related to an artificial intelligence system’s or agent’s ability to authorize financial transactions on a consumer’s account. The bill would state the intent that the legislation establish requirements on artificial intelligence developers to enable financial institutions to discern when interactions involve an artificial intelligence system or agent. The bill would state the intent that the legislation establish safeguards to protect consumers and their financial assets from unauthorized or improper actions by an artificial intelligence system or agent. The bill would make related findings and declarations.",
+      "keyword_in_text": true,
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280AB98",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280AB98",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280AB98",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280AB98",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280AB98"
+      },
+      "source": "pubinfo bulk data"
     },
     {
       "id": "ACA-1",
@@ -946,6 +1009,53 @@
       "source": "pubinfo bulk data"
     },
     {
+      "id": "SB-42",
+      "leg_id": "202720280SB42",
+      "session": "2027-2028",
+      "measure_type": "SB",
+      "number": 42,
+      "house": "Senate",
+      "authors": [
+        "Padilla (S)"
+      ],
+      "principal_coauthors": [
+        "Ward (A)"
+      ],
+      "coauthors": [
+        "Elliott (S)"
+      ],
+      "topic": "Public Resources: data centers.",
+      "introduced": "2026-12-17",
+      "fiscal_committee": true,
+      "urgency": false,
+      "vote_required": "Majority",
+      "stage": "Introduced",
+      "location": "Senate: Rules Committee",
+      "status": "Pending Referral",
+      "last_action_date": "2026-12-18",
+      "last_action": "From printer. May be acted upon on or after January 17.",
+      "recent_history": [
+        {
+          "date": "2026-12-18",
+          "action": "From printer. May be acted upon on or after January 17."
+        },
+        {
+          "date": "2026-12-17",
+          "action": "Introduced. To Com. on RLS. for assignment. To print."
+        }
+      ],
+      "digest": "Existing law generally regulates the activities of state and local entities, including the procedures and requirements relating to certain actions they wish to take. This bill, the AI Data Center Community Empowerment Act, would prohibit a public agency, as defined, from assisting or cooperating with, whether by loan, grant, license, permit, easement, or otherwise, any agency of the federal government or private developer in the planning, construction, or operation of a data center on covered federal land, as defined, unless the local government that the federal land is geographically located within has satisfied certain specified requirements. These requirements would include, among other things, making findings that the data center would not have an adverse effect on certain aspects of the environment or tribal cultural resources, as specified, and that the data center could be adequately served by all required utilities and public services with no cost shift to local residents. These requirements would also include a cost impact analysis, a payment in lieu of taxes agreement with the data center developer, a public hearing, and a vote by the local government’s legislative body. The bill would specify that these provisions create no obligation for a local government to satisfy these requirements, unless the local government chooses to do so. The bill would also prohibit a public agency from seeking to compel or obligate a local government to take any of the actions required to comply with the requirements in these provisions. This bill would also include related legislative findings and declarations. The bill would include findings that changes proposed by this bill address a matter of statewide concern rather than a municipal affair and, therefore, apply to all cities, including charter cities. This bill would declare the severability of its provisions.",
+      "keyword_in_text": true,
+      "links": {
+        "bill": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202720280SB42",
+        "text": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202720280SB42",
+        "status": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202720280SB42",
+        "history": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202720280SB42",
+        "analysis": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202720280SB42"
+      },
+      "source": "pubinfo bulk data"
+    },
+    {
       "id": "SR-4",
       "leg_id": "202720280SR4",
       "session": "2027-2028",
@@ -974,7 +1084,7 @@
         },
         {
           "date": "2026-12-07",
-          "action": "Read. Adopted. (Ayes 31. Noes 8.)"
+          "action": "Read. Adopted. (Ayes 31. Noes 8. Page 10.)"
         },
         {
           "date": "2026-12-07",
